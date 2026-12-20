@@ -65,13 +65,15 @@ ${Knowledge}
 
     const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-    const res = await ai.models.generateContent({
-      model: "gemini-3.5-flash",
-      contents: prompt,
+    const interaction = await ai.interactions.create({
+      model: "gemini-helium",
+      input: prompt,
     });
-    console.log(res.text);
-
-    const response = NextResponse.json({ response: res.text }, { status: 200 });
+    console.log(interaction.output_text);
+    const response = NextResponse.json(
+      { response: interaction.output_text },
+      { status: 200 },
+    );
     response.headers.set("Access-Control-Allow-Origin", "*");
     response.headers.set(
       "Access-Control-Allow-Methods",
